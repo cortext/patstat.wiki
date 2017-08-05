@@ -72,31 +72,31 @@ $ cat $(ls -t) > orbis_concat_all.txt
 ```
 By the way it was not a good solution, because the file was too big and is not useful when is required upload the data to a external server how is our case. Thus is better to concatenate by smaller pieces, here is how was done. 
 
-_**From 1 to 300 company.**_
+_**from 1 to 300 company.**_
 ```
  cat Orbis_Export_1_10.txt Orbis_Export_11_20.txt Orbis_Export_21_30.txt Orbis_Export_31_40.txt Orbis_Export_41_50.txt Orbis_Export_51_60.txt Orbis_Export_61_70.txt Orbis_Export_71_80.txt Orbis_Export_81_90.txt Orbis_Export_91_100.txt Orbis_Export_101_110.txt Orbis_Export_111_120.txt Orbis_Export_121_130.txt Orbis_Export_131_140.txt Orbis_Export_141_150.txt Orbis_Export_151_160.txt Orbis_Export_161_170.txt Orbis_Export_171_180.txt Orbis_Export_181_190.txt Orbis_Export_191_200.txt Orbis_Export_201_210.txt Orbis_Export_212_220.txt Orbis_Export_221_230.txt Orbis_Export_231_240.txt Orbis_Export_241_250.txt Orbis_Export_251_260.txt Orbis_Export_261_270.txt Orbis_Export_271_280.txt Orbis_Export_281_290.txt Orbis_Export_291_300.txt > Orbis_concat_1_300.txt
 ```
-_**From 301 to 1000 company.**_
+_**from 301 to 1000 company.**_
 ```
 $ cat Orbis_Export_301_350.txt Orbis_Export_351_400.txt Orbis_Export_401_450.txt Orbis_Export_451_500.txt Orbis_Export_501_600.txt Orbis_Export_601_700.txt Orbis_Export_701_800.txt Orbis_Export_801_900.txt Orbis_Export_901_1000.txt > Orbis_concat_301_1000.txt
 ```
-_**From 1001 to 1800 company.**_
+_**from 1001 to 1800 company.**_
 ```
 $ cat Orbis_Export_1001_1100.txt Orbis_Export_1101_1200.txt Orbis_Export_1201_1300.txt Orbis_Export_1301_1800.txt > Orbis_concat_1001_1100.txt
 ```
-_**From 1801 to 2300 company.**_
+_**from 1801 to 2300 company.**_
 ```
 cat Orbis_Export_1801_1810.txt Orbis_Export_1811_1820.txt Orbis_Export_1821_1830.txt Orbis_Export_1831_1900.txt Orbis_Export_1901_1920.txt Orbis_Export_1921_1950.txt Orbis_Export_1951_2100.txt Orbis_Export_2101_2200.txt Orbis_Export_2201_2300.txt > Orbis_concat_1801_2300.txt
 ```
-_**From 2301 to 3000 company.**_
+_**from 2301 to 3000 company.**_
 ```
 cat Orbis_Export_2301_2400.txt Orbis_Export_2401_2500.txt Orbis_Export_2501_2700.txt Orbis_Export_2701_3000.txt > Orbis_concat_2301_3000.txt
 ```
-_**From 3001 to 3500 company.**_
+_**from 3001 to 3500 company.**_
 ```
 cat Orbis_Export_3001_3100.txt Orbis_Export_3101_3200.txt Orbis_Export_3201_3300.txt Orbis_Export_3301_3400.txt Orbis_Export_3401_3500.txt > Orbis_concat_3001_3500.txt
 ```
-_**From 3501 to 4001 company.**_
+_**from 3501 to 4001 company.**_
 ```
 cat Orbis_Export_3501_3600.txt Orbis_Export_3601_3700.txt Orbis_Export_3701_4000.txt Orbis_Export_4001_4151.txt > Orbis_concat_3501_4001.txt
 ```
