@@ -1,5 +1,9 @@
 Design of the data model: 
 
+The first step was create a table with all the columns defined by ORBIS database, with the aims to 
+import all the files and their data into this table. How is not too clear about the data types, then the 
+columns were assigned like varchar type.
+
 ```sql
 CREATE TABLE `guo_all_data` (
   `mark` varchar(100) CHARACTER SET utf8 DEFAULT NULL,
@@ -61,3 +65,9 @@ CREATE TABLE `guo_all_data` (
   `main_foreign_cnty` varchar(100) CHARACTER SET utf8 DEFAULT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf16;
 ```
+Before start was necessary concatenate all the files into one, because otherwise the process would be more tedious because are a lot of files, for this the next linux command was used: 
+
+```
+cat $(ls -t) > orbis_concat_all  
+```
+By the way it was not a good solution, because the file was too big and is not useful when is required upload the data to a external server how is our case.
