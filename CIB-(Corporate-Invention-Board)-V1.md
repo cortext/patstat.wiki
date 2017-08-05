@@ -112,7 +112,7 @@ LOAD DATA LOCAL INFILE 'name_of_file.txt' INTO TABLE guo.guo_all_data
 
 ### Solution
 
-I found a way to work with these and was inserting the file into mysql table, for example the table created previously, after I used the function export from dbeaver software and chose to export in a cvs file, check the box "binary to NULL", the line break was "\t" and proceed to export, then I imported again the data but now with the resulted csv from the export process and it worked pretty well. (The bad thing is that it is a long process that I could not finish for all the data, even so I continued with the task but not with all the data) 
+I found a way to work with these and was inserting the file into mysql table, for example the table created previously, after I used the function export from dbeaver software and chose to export in a cvs file, check the box "binary to NULL", the line break was "\t" and proceed to export, then I imported again the data but now with the resulted csv from the export process and it worked pretty well. (The bad thing is that it is a long process that I could not finish for all the data, another thing that played against me was the Internet because always I tried to upload the data after some time it gets down, even so I continued with the task but not for all the data) 
 
 ```sql
 LOAD DATA LOCAL INFILE 'exported_file.csv' INTO TABLE guo.guo_all_data
