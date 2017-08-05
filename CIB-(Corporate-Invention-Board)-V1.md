@@ -100,3 +100,102 @@ _**from 3501 to 4001 company.**_
 ```
 cat Orbis_Export_3501_3600.txt Orbis_Export_3601_3700.txt Orbis_Export_3701_4000.txt Orbis_Export_4001_4151.txt > Orbis_concat_3501_4001.txt
 ```
+Finally with these file now can begin the import process with a "LOAD DATA LOCAL INFILE" statement. This have to be repeated for each file. _(When I insert the first file into the table I realized that the data was in a strange format, something like binary I don't know why.. maybe because I was trying to iterate over a txt file, but still I'm not sure what happened)_
+
+```sql
+LOAD DATA LOCAL INFILE 'name_of_file.txt' INTO TABLE guo.guo_all_data
+  CHARACTER SET UTF8
+  FIELDS TERMINATED BY '\t'
+  ESCAPED BY '"'
+  IGNORE 1 LINES;
+```
+
+### solution
+
+I found a way to work with these and was inserting the file into mysql table, for example the table created previously, after I used the function export from dbeaver software and chose to export in a cvs file, check the box "binary to NULL", the line break was "\t" and proceed to export, then I imported again the data but now with the resulted csv from the export process and it worked pretty well. (The bad thing is that is a long process that I could finish for all the data, even so I continued with the process but not with all the data) 
+
+```sql
+LOAD DATA LOCAL INFILE 'exported_file.csv' INTO TABLE guo.guo_all_data
+  CHARACTER SET UTF8
+  FIELDS TERMINATED BY '\t'
+  ESCAPED BY '"'
+  IGNORE 1 LINES;
+```
+Delete some residuals
+
+```sql
+DELETE FROM guo_all_data WHERE mark = "??Mark";
+```
+Now create the guo_all table with the data inserted inside guo_all_data
+```sql
+CREATE TABLE guo_all AS
+  SELECT * FROM guo_all_data WHERE mark <> "";
+```
+And the subsidary table too.
+```sql
+ CREATE TABLE subsidiary_all AS
+ SELECT * FROM guo_all_data WHERE mark = "";
+```
+Clean the table guo_all
+```sql
+ALTER TABLE guo.guo_all DROP COLUMN subs_level ;
+ALTER TABLE guo.guo_all DROP COLUMN subs_name ;
+ALTER TABLE guo.guo_all DROP COLUMN subs_bvd_id ;
+ALTER TABLE guo.guo_all DROP COLUMN subs_cnty_iso ;
+ALTER TABLE guo.guo_all DROP COLUMN subs_nace ;
+ALTER TABLE guo.guo_all DROP COLUMN subs_direct ;
+ALTER TABLE guo.guo_all DROP COLUMN subs_total ;
+ALTER TABLE guo.guo_all DROP COLUMN subs_status ;
+ALTER TABLE guo.guo_all DROP COLUMN subs_info_source ;
+ALTER TABLE guo.guo_all DROP COLUMN subs_info_posbl_change ;
+ALTER TABLE guo.guo_all DROP COLUMN subs_city ;
+ALTER TABLE guo.guo_all DROP COLUMN subs_type ;
+ALTER TABLE guo.guo_all DROP COLUMN subs_info_date ;
+ALTER TABLE guo.guo_all DROP COLUMN subs_operating_revenue_usd ;
+ALTER TABLE guo.guo_all DROP COLUMN subs_no_employees ;
+ALTER TABLE guo.guo_all DROP COLUMN subs_total_assets_usd ;
+ALTER TABLE guo.guo_all DROP COLUMN mark ; */          
+```
+Clean the table subsidiary_all
+```sql
+ALTER TABLE guo.subsidiary_all DROP COLUMN mark ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN company_name ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN cnty_iso ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN guo_bvd_id ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN guo_name ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN entity_type ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN category ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN operating_revenue_usd ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN nace ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN nace_primary ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN nace_secondary ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN previous_company_name ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN no_subs ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN bvb_indep_indic ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN guo_nace ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN guo_direct ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN guo_total ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN guo_no_employees ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN guo_city ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN latitude ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN longitude ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN info_date_operating_revenue ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN net_income_eur ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN net_income_usd ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN info_date_total_assets ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN no_employees ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN date_info_no_employees ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN total_assets_eur ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN total_assets_usd ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN current_market_eur ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN current_market_usd ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN main_exchange ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN status_list ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN bvd_indep_indic ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN no_companies_corp_group ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN no_recorded_subs ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN main_production_site ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN main_distribution_site ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN main_domestic_cnty ;
+ALTER TABLE guo.subsidiary_all DROP COLUMN main_foreign_cnty ;
+```
