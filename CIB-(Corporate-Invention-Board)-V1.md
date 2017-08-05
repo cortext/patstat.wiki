@@ -209,4 +209,4 @@ The foreign key for subsidiary table
 ALTER TABLE guo.subsidiary_all ADD CONSTRAINT subsidiary_all_guo_all_FK FOREIGN KEY (bvd_id) REFERENCES guo.guo_all(bvd_id) ;
 ```
 At this point the diagram E-R is this:
-![diagram](https://ibb.co/fXne4v)
+![diagram](https://image.ibb.co/hLo8xF/diagram.png)
