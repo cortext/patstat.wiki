@@ -199,3 +199,12 @@ ALTER TABLE guo.subsidiary_all DROP COLUMN main_distribution_site ;
 ALTER TABLE guo.subsidiary_all DROP COLUMN main_domestic_cnty ;
 ALTER TABLE guo.subsidiary_all DROP COLUMN main_foreign_cnty ;
 ```
+Define the primary key for guo_all, was selected the bvd_id attribute because is the most normalized, and
+of course unique.
+```sql
+ALTER TABLE guo.guo_all ADD CONSTRAINT guo_all_PK PRIMARY KEY (bvd_id);
+```
+The foreign key for subsidiary table
+```sql
+ALTER TABLE guo.subsidiary_all ADD CONSTRAINT subsidiary_all_guo_all_FK FOREIGN KEY (bvd_id) REFERENCES guo.guo_all(bvd_id) ;
+```
