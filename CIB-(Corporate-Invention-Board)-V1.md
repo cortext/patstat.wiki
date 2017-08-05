@@ -1,8 +1,6 @@
 ### Design of the data model: 
 
-The first step was create a table with all the columns defined by ORBIS database, with the aims to 
-import all the files and their data into this table. How is not too clear about the data types, then the 
-columns were assigned like varchar type.
+The first step was creating a table with all the columns defined by ORBIS database, with the aims to import all the files and their data into this table. How is not too clear about the data types, then the columns were assigned like varchar type.
 
 ```sql
 CREATE TABLE `guo_all_data` (
@@ -65,12 +63,12 @@ CREATE TABLE `guo_all_data` (
   `main_foreign_cnty` varchar(100) CHARACTER SET utf8 DEFAULT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf16;
 ```
-Before start was necessary concatenate all the files into one, because otherwise the process would be more tedious because are a lot of files, for this the next linux command was used: 
+Before starting was necessary concatenate all the files into one, because otherwise the process would be more tedious because are a lot of files, for this the next Linux command was used: 
 
 ```
 $ cat $(ls -t) > orbis_concat_all.txt  
 ```
-By the way it was not a good solution, because the file was too big and is not useful when is required upload the data to a external server how is our case. Thus is better to concatenate by smaller pieces, here is how was done. 
+By the way it was not a good solution, because the file was too big and is not useful when is required to upload the data to an external server how is our case. This is better to concatenate by smaller pieces, this is how was done. 
 
 _**from 1 to 300 company.**_
 ```
@@ -100,7 +98,7 @@ _**from 3501 to 4001 company.**_
 ```
 cat Orbis_Export_3501_3600.txt Orbis_Export_3601_3700.txt Orbis_Export_3701_4000.txt Orbis_Export_4001_4151.txt > Orbis_concat_3501_4001.txt
 ```
-Finally with these file now can begin the import process with a "LOAD DATA LOCAL INFILE" statement. This have to be repeated for each file. _(When I insert the first file into the table I realized that the data was in a strange format, something like binary I don't know why.. maybe because I was trying to iterate over a txt file, but still I'm not sure what happened)_
+Finally, with these files now can begin the import process with a "LOAD DATA LOCAL INFILE" statement. This has to be repeated for each file. _(When I insert the first file into the table I realized that the data was in a strange format, something like binary I don't know why.. maybe because I was trying to iterate over a txt file, but still, I'm not sure what happened)_
 
 ```sql
 LOAD DATA LOCAL INFILE 'name_of_file.txt' INTO TABLE guo.guo_all_data
@@ -112,7 +110,7 @@ LOAD DATA LOCAL INFILE 'name_of_file.txt' INTO TABLE guo.guo_all_data
 
 ### Solution
 
-I found a way to work with these and was inserting the file into mysql table, for example the table created previously, after I used the function export from dbeaver software and chose to export in a cvs file, check the box "binary to NULL", the line break was "\t" and proceed to export, then I imported again the data but now with the resulted csv from the export process and it worked pretty well. (The bad thing is that it is a long process that I could not finish for all the data, another thing that played against me was the Internet because always I tried to upload the data after some time it gets down, even so I continued with the task but not for all the data) 
+I found a way to work with these and was inserting the file into mysql table, for example the table created previously, after I used the function export from dbeaver software and chose to export to a cvs file, check the box "binary to NULL", the line break was "\t" and proceed to export, then I imported the data again but now with the resulted csv from the export process and it worked pretty well. (The bad thing is that it is a long process that I could not finish for all the data, another thing that played against me was the Internet because always I tried to upload the data after a while it goes down, even so I continued with the task but not for all the data) 
 
 ```sql
 LOAD DATA LOCAL INFILE 'exported_file.csv' INTO TABLE guo.guo_all_data
