@@ -233,6 +233,7 @@ CREATE TABLE `guo_description` (
   `reporting_basis` varchar(100) DEFAULT NULL,
   `primary_code_desc` longtext DEFAULT NULL,
   `bvd_major_sector` varchar(100) DEFAULT NULL,
+  `bvd_major_sector2` varchar(100) DEFAULT NULL,
   `nace` varchar(100) DEFAULT NULL,
   `nace_primary` varchar(100) DEFAULT NULL,
   `nace_secondary` varchar(100) DEFAULT NULL,
@@ -241,19 +242,20 @@ CREATE TABLE `guo_description` (
   `cons_code` varchar(100) DEFAULT NULL,
   `trade_description` longtext DEFAULT NULL,
   `products_services` longtext DEFAULT NULL,
-  `recorded_subs` varchar(100) DEFAULT NULL,
+  `no_recorded_subs` varchar(100) DEFAULT NULL,
   `no_companies_corp_group` varchar(100) DEFAULT NULL,
   `bvd_indep_indic` varchar(100) DEFAULT NULL,
   `main_domestic_cnty` varchar(100) DEFAULT NULL,
   `prev_company_name` varchar(100) DEFAULT NULL,
   `date_incorporation` varchar(100) DEFAULT NULL,
+  `city` varchar(100) DEFAULT NULL,
   `also_known_name` varchar(100) DEFAULT NULL,
   `status_orbis` varchar(100) DEFAULT NULL,
   `nace_main_section` varchar(100) DEFAULT NULL,
   `total_assest_usd` varchar(100) DEFAULT NULL,
   `no_employees` varchar(100) DEFAULT NULL,
   `current_market` varchar(100) DEFAULT NULL,
-  `bvd_indep_indic` varchar(100) DEFAULT NULL,
+  `bvd_indep_indic2` varchar(100) DEFAULT NULL,
   `description_history` longtext DEFAULT NULL,
   `history` longtext DEFAULT NULL,
   `primary_bussines_line` varchar(500) DEFAULT NULL,
@@ -301,11 +303,10 @@ CREATE TABLE `guo_description` (
   `branch_city` varchar(100) DEFAULT NULL,
   `branch_nace` varchar(100) DEFAULT NULL,
   `branch_op_revenue_usd` varchar(100) DEFAULT NULL,
-  `branch_op_revenue_usd` varchar(100) DEFAULT NULL,
   `branch_no_employees` varchar(100) DEFAULT NULL,
   `headquarters_name` varchar(100) DEFAULT NULL,
   `headquarters_bvd_id` varchar(100) DEFAULT NULL,
-  `headquarters_cnty` varchar(100) DEFAULT NULL,
+  `headquarters_cnty_iso` varchar(100) DEFAULT NULL,
   `headquarters_lei` varchar(100) DEFAULT NULL,
   `headquarters_city` varchar(100) DEFAULT NULL,
   `headquarters_nace` varchar(100) DEFAULT NULL,
@@ -314,6 +315,10 @@ CREATE TABLE `guo_description` (
   `no_patents_appln` varchar(100) DEFAULT NULL,
   `no_prioty_patents` varchar(100) DEFAULT NULL,
   `patents_applicants` varchar(100) DEFAULT NULL,
-  `no_patents` varchar(100) DEFAULT NULL,
+  `no_patents` varchar(100) DEFAULT NULL
 )
 ```
+
+#### notes
+
+what is bvd indep. indicator? It's repeated in Orbis_Export_3 oct report files
