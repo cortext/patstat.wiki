@@ -101,7 +101,7 @@ cat Orbis_Export_3501_3600.txt Orbis_Export_3601_3700.txt Orbis_Export_3701_4000
 Finally, with these files now can begin the import process with a "LOAD DATA LOCAL INFILE" statement. This has to be repeated for each file. _(When I insert the first file into the table I realized that the data was in a strange format, something like binary I don't know why.. maybe because I was trying to iterate over a txt file, but still, I'm not sure what happened)_
 
 ```sql
-LOAD DATA LOCAL INFILE 'name_of_file.txt' INTO TABLE guo.guo_all_data
+LOAD DATA LOCAL INFILE 'name_of_file.txt' INTO TABLE guo_all_data
   CHARACTER SET UTF8
   FIELDS TERMINATED BY '\t'
   ESCAPED BY '"'
@@ -115,7 +115,7 @@ I found a way to work with these and was inserting the file into mysql table, fo
 The resulted concatenate files can be find here: [csv_cib2_raw_data_2017.zip](https://www.dropbox.com/s/jp25s5qzyrbipbp/csv_cib2_raw_data_2017.zip?dl=0)
 
 ```sql
-LOAD DATA LOCAL INFILE 'exported_file.csv' INTO TABLE guo.guo_all_data
+LOAD DATA LOCAL INFILE 'exported_file.csv' INTO TABLE guo_all_data
   CHARACTER SET UTF8
   FIELDS TERMINATED BY '\t'
   ESCAPED BY '"'
@@ -141,75 +141,75 @@ And the subsidary table too.
 ```
 Clean the table guo_all
 ```sql
-ALTER TABLE guo.guo_all DROP COLUMN subs_level ;
-ALTER TABLE guo.guo_all DROP COLUMN subs_name ;
-ALTER TABLE guo.guo_all DROP COLUMN subs_bvd_id ;
-ALTER TABLE guo.guo_all DROP COLUMN subs_cnty_iso ;
-ALTER TABLE guo.guo_all DROP COLUMN subs_nace ;
-ALTER TABLE guo.guo_all DROP COLUMN subs_direct ;
-ALTER TABLE guo.guo_all DROP COLUMN subs_total ;
-ALTER TABLE guo.guo_all DROP COLUMN subs_status ;
-ALTER TABLE guo.guo_all DROP COLUMN subs_info_source ;
-ALTER TABLE guo.guo_all DROP COLUMN subs_info_posbl_change ;
-ALTER TABLE guo.guo_all DROP COLUMN subs_city ;
-ALTER TABLE guo.guo_all DROP COLUMN subs_type ;
-ALTER TABLE guo.guo_all DROP COLUMN subs_info_date ;
-ALTER TABLE guo.guo_all DROP COLUMN subs_operating_revenue_usd ;
-ALTER TABLE guo.guo_all DROP COLUMN subs_no_employees ;
-ALTER TABLE guo.guo_all DROP COLUMN subs_total_assets_usd ;
-ALTER TABLE guo.guo_all DROP COLUMN mark ;        
+ALTER TABLE guo_all DROP COLUMN subs_level ;
+ALTER TABLE guo_all DROP COLUMN subs_name ;
+ALTER TABLE guo_all DROP COLUMN subs_bvd_id ;
+ALTER TABLE guo_all DROP COLUMN subs_cnty_iso ;
+ALTER TABLE guo_all DROP COLUMN subs_nace ;
+ALTER TABLE guo_all DROP COLUMN subs_direct ;
+ALTER TABLE guo_all DROP COLUMN subs_total ;
+ALTER TABLE guo_all DROP COLUMN subs_status ;
+ALTER TABLE guo_all DROP COLUMN subs_info_source ;
+ALTER TABLE guo_all DROP COLUMN subs_info_posbl_change ;
+ALTER TABLE guo_all DROP COLUMN subs_city ;
+ALTER TABLE guo_all DROP COLUMN subs_type ;
+ALTER TABLE guo_all DROP COLUMN subs_info_date ;
+ALTER TABLE guo_all DROP COLUMN subs_operating_revenue_usd ;
+ALTER TABLE guo_all DROP COLUMN subs_no_employees ;
+ALTER TABLE guo_all DROP COLUMN subs_total_assets_usd ;
+ALTER TABLE guo_all DROP COLUMN mark ;      
 ```
 Clean the table subsidiary_all
 ```sql
-ALTER TABLE guo.subsidiary_all DROP COLUMN mark ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN company_name ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN cnty_iso ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN guo_bvd_id ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN guo_name ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN entity_type ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN category ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN operating_revenue_usd ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN nace ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN nace_primary ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN nace_secondary ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN previous_company_name ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN no_subs ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN bvb_indep_indic ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN guo_nace ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN guo_direct ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN guo_total ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN guo_no_employees ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN guo_city ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN latitude ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN longitude ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN info_date_operating_revenue ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN net_income_eur ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN net_income_usd ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN info_date_total_assets ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN no_employees ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN date_info_no_employees ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN total_assets_eur ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN total_assets_usd ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN current_market_eur ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN current_market_usd ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN main_exchange ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN status_list ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN bvd_indep_indic ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN no_companies_corp_group ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN no_recorded_subs ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN main_production_site ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN main_distribution_site ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN main_domestic_cnty ;
-ALTER TABLE guo.subsidiary_all DROP COLUMN main_foreign_cnty ;
+ALTER TABLE subsidiary_all DROP COLUMN mark ;
+ALTER TABLE subsidiary_all DROP COLUMN company_name ;
+ALTER TABLE subsidiary_all DROP COLUMN cnty_iso ;
+ALTER TABLE subsidiary_all DROP COLUMN guo_bvd_id ;
+ALTER TABLE subsidiary_all DROP COLUMN guo_name ;
+ALTER TABLE subsidiary_all DROP COLUMN entity_type ;
+ALTER TABLE subsidiary_all DROP COLUMN category ;
+ALTER TABLE subsidiary_all DROP COLUMN operating_revenue_usd ;
+ALTER TABLE subsidiary_all DROP COLUMN nace ;
+ALTER TABLE subsidiary_all DROP COLUMN nace_primary ;
+ALTER TABLE subsidiary_all DROP COLUMN nace_secondary ;
+ALTER TABLE subsidiary_all DROP COLUMN previous_company_name ;
+ALTER TABLE subsidiary_all DROP COLUMN no_subs ;
+ALTER TABLE subsidiary_all DROP COLUMN bvb_indep_indic ;
+ALTER TABLE subsidiary_all DROP COLUMN guo_nace ;
+ALTER TABLE subsidiary_all DROP COLUMN guo_direct ;
+ALTER TABLE subsidiary_all DROP COLUMN guo_total ;
+ALTER TABLE subsidiary_all DROP COLUMN guo_no_employees ;
+ALTER TABLE subsidiary_all DROP COLUMN guo_city ;
+ALTER TABLE subsidiary_all DROP COLUMN latitude ;
+ALTER TABLE subsidiary_all DROP COLUMN longitude ;
+ALTER TABLE subsidiary_all DROP COLUMN info_date_operating_revenue ;
+ALTER TABLE subsidiary_all DROP COLUMN net_income_eur ;
+ALTER TABLE subsidiary_all DROP COLUMN net_income_usd ;
+ALTER TABLE subsidiary_all DROP COLUMN info_date_total_assets ;
+ALTER TABLE subsidiary_all DROP COLUMN no_employees ;
+ALTER TABLE subsidiary_all DROP COLUMN date_info_no_employees ;
+ALTER TABLE subsidiary_all DROP COLUMN total_assets_eur ;
+ALTER TABLE subsidiary_all DROP COLUMN total_assets_usd ;
+ALTER TABLE subsidiary_all DROP COLUMN current_market_eur ;
+ALTER TABLE subsidiary_all DROP COLUMN current_market_usd ;
+ALTER TABLE subsidiary_all DROP COLUMN main_exchange ;
+ALTER TABLE subsidiary_all DROP COLUMN status_list ;
+ALTER TABLE subsidiary_all DROP COLUMN bvd_indep_indic ;
+ALTER TABLE subsidiary_all DROP COLUMN no_companies_corp_group ;
+ALTER TABLE subsidiary_all DROP COLUMN no_recorded_subs ;
+ALTER TABLE subsidiary_all DROP COLUMN main_production_site ;
+ALTER TABLE subsidiary_all DROP COLUMN main_distribution_site ;
+ALTER TABLE subsidiary_all DROP COLUMN main_domestic_cnty ;
+ALTER TABLE subsidiary_all DROP COLUMN main_foreign_cnty ;
 ```
 Define the primary key for guo_all, was selected the bvd_id attribute because is the most normalized, and
 of course unique.
 ```sql
-ALTER TABLE guo.guo_all ADD CONSTRAINT guo_all_PK PRIMARY KEY (bvd_id);
+ALTER TABLE guo_all ADD CONSTRAINT guo_all_PK PRIMARY KEY (bvd_id);
 ```
 The foreign key for subsidiary table
 ```sql
-ALTER TABLE guo.subsidiary_all ADD CONSTRAINT subsidiary_all_guo_all_FK FOREIGN KEY (bvd_id) REFERENCES guo.guo_all(bvd_id) ;
+ALTER TABLE subsidiary_all ADD CONSTRAINT subsidiary_all_guo_all_FK FOREIGN KEY (bvd_id) REFERENCES guo_all(bvd_id) ;
 ```
 At this point the diagram E-R is this:
 ![diagram](https://image.ibb.co/hLo8xF/diagram.png)
