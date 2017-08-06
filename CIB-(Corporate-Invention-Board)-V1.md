@@ -125,6 +125,7 @@ Delete some residuals
 
 ```sql
 DELETE FROM guo_all_data WHERE mark = "??Mark";
+DELETE FROM t_juan.guo_all_data WHERE mark = '﻿"Mark"	Company name';
 ```
 Now create the guo_all table with the data inserted inside guo_all_data
 ```sql
