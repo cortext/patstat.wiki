@@ -125,9 +125,9 @@ Delete some residuals
 
 ```sql
 DELETE FROM guo_all_data WHERE mark = "??Mark";
-DELETE FROM t_juan.guo_all_data WHERE mark = '﻿"Mark"	Company name';
-DELETE FROM t_juan.guo_all WHERE bvd_id="BvD ID number";
-DELETE FROM t_juan.guo_all WHERE bvd_id="GBGGLP1545" LIMIT 1;
+DELETE FROM guo_all_data WHERE mark = '﻿"Mark"	Company name';
+DELETE FROM guo_all WHERE bvd_id="BvD ID number";
+DELETE FROM guo_all WHERE bvd_id="GBGGLP1545" LIMIT 1;
 ```
 Now create the guo_all table with the data inserted inside guo_all_data
 ```sql
@@ -157,7 +157,7 @@ ALTER TABLE guo.guo_all DROP COLUMN subs_info_date ;
 ALTER TABLE guo.guo_all DROP COLUMN subs_operating_revenue_usd ;
 ALTER TABLE guo.guo_all DROP COLUMN subs_no_employees ;
 ALTER TABLE guo.guo_all DROP COLUMN subs_total_assets_usd ;
-ALTER TABLE guo.guo_all DROP COLUMN mark ; */          
+ALTER TABLE guo.guo_all DROP COLUMN mark ;        
 ```
 Clean the table subsidiary_all
 ```sql
