@@ -296,7 +296,7 @@ CREATE TABLE `guo_description` (
   `guo_total_assets` varchar(100) DEFAULT NULL,
   `guo_no_employees` varchar(100) DEFAULT NULL,
   `subs_comments` longtext DEFAULT NULL,
-  `no_recorded_subs` varchar(100) DEFAULT NULL,
+  `no_recorded_subs2` varchar(100) DEFAULT NULL,
   `branch_name` varchar(100) DEFAULT NULL,
   `branch_bvd_id` varchar(100) DEFAULT NULL,
   `branch_cnty_iso` varchar(100) DEFAULT NULL,
