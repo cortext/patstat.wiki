@@ -321,5 +321,5 @@ CREATE TABLE `guo_description` (
 
 #### *Notes
 
-what is bvd indep. indicator? It's repeated in Orbis_Export_3 oct report files.
-no_recorded_subs is repeated too.
+* what is bvd indep. indicator? It's repeated in Orbis_Export_3 oct report files.
+* no_recorded_subs is repeated too.
